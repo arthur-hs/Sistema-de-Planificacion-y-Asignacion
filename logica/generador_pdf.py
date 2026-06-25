@@ -48,7 +48,11 @@ class GeneradorPDF:
         actividades = cronograma.get("actividades", [])
         if actividades:
             elementos.append(Paragraph("Resumen del proyecto", estilos["Heading2"]))
-            filas = [["Actividad", "Inicio", "Fin", "Duracion", "Estado"]]
+            elementos.append(Paragraph(cronograma.get("resumen", ""), estilos["BodyText"]))
+            elementos.append(Paragraph(cronograma.get("interpretacion", ""), estilos["BodyText"]))
+            elementos.append(Paragraph(cronograma.get("conclusion", ""), estilos["BodyText"]))
+            elementos.append(Spacer(1, 8))
+            filas = [["Actividad", "Inicio", "Fin", "Duracion", "Precedencia", "Estado"]]
             for actividad in actividades:
                 filas.append(
                     [
@@ -56,6 +60,7 @@ class GeneradorPDF:
                         actividad.get("fecha_inicio_calculada", actividad.get("fecha_inicio", "")),
                         actividad.get("fecha_fin", ""),
                         str(actividad.get("duracion", "")),
+                        actividad.get("dependencia_nombre", "Sin dependencia"),
                         actividad.get("estado", ""),
                     ]
                 )

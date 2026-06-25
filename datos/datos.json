@@ -1,8 +1,172 @@
 {
-  "trabajadores": [],
-  "tareas": [],
-  "registros": [],
-  "actividades": [],
-  "ultimo_resultado": {},
-  "ultimo_cronograma": {}
+  "trabajadores": [
+    {
+      "id": "trab-carlos",
+      "nombre": "Carlos Martinez"
+    },
+    {
+      "id": "trab-ana",
+      "nombre": "Ana Lopez"
+    },
+    {
+      "id": "trab-marvin",
+      "nombre": "Marvin Perez"
+    }
+  ],
+  "tareas": [
+    {
+      "id": "tarea-corte",
+      "nombre": "Corte de piezas"
+    },
+    {
+      "id": "tarea-ensamble",
+      "nombre": "Ensamble de modulos"
+    },
+    {
+      "id": "tarea-calidad",
+      "nombre": "Control de calidad"
+    }
+  ],
+  "registros": [
+    {
+      "id": "reg-001",
+      "trabajador_id": "trab-carlos",
+      "tarea_id": "tarea-corte",
+      "valor": 45,
+      "criterio": "Costo"
+    },
+    {
+      "id": "reg-002",
+      "trabajador_id": "trab-carlos",
+      "tarea_id": "tarea-ensamble",
+      "valor": 52,
+      "criterio": "Costo"
+    },
+    {
+      "id": "reg-003",
+      "trabajador_id": "trab-carlos",
+      "tarea_id": "tarea-calidad",
+      "valor": 43,
+      "criterio": "Costo"
+    },
+    {
+      "id": "reg-004",
+      "trabajador_id": "trab-ana",
+      "tarea_id": "tarea-corte",
+      "valor": 48,
+      "criterio": "Costo"
+    },
+    {
+      "id": "reg-005",
+      "trabajador_id": "trab-ana",
+      "tarea_id": "tarea-ensamble",
+      "valor": 44,
+      "criterio": "Costo"
+    },
+    {
+      "id": "reg-006",
+      "trabajador_id": "trab-ana",
+      "tarea_id": "tarea-calidad",
+      "valor": 50,
+      "criterio": "Costo"
+    },
+    {
+      "id": "reg-007",
+      "trabajador_id": "trab-marvin",
+      "tarea_id": "tarea-corte",
+      "valor": 46,
+      "criterio": "Costo"
+    },
+    {
+      "id": "reg-008",
+      "trabajador_id": "trab-marvin",
+      "tarea_id": "tarea-ensamble",
+      "valor": 47,
+      "criterio": "Costo"
+    },
+    {
+      "id": "reg-009",
+      "trabajador_id": "trab-marvin",
+      "tarea_id": "tarea-calidad",
+      "valor": 42,
+      "criterio": "Costo"
+    }
+  ],
+  "actividades": [
+    {
+      "id": "ed1060437b",
+      "nombre": "hola",
+      "fecha_inicio": "26/06/2026",
+      "duracion": 2,
+      "dependencia_id": ""
+    },
+    {
+      "id": "b695104cbf",
+      "nombre": "ir a comprar",
+      "fecha_inicio": "25/06/2026",
+      "duracion": 2,
+      "dependencia_id": "ed1060437b"
+    }
+  ],
+  "ultimo_resultado": {
+    "asignaciones": [
+      {
+        "trabajador": "Carlos Martinez",
+        "tarea": "Corte de piezas",
+        "valor": 45,
+        "criterio": "Costo"
+      },
+      {
+        "trabajador": "Ana Lopez",
+        "tarea": "Ensamble de modulos",
+        "valor": 44,
+        "criterio": "Costo"
+      },
+      {
+        "trabajador": "Marvin Perez",
+        "tarea": "Control de calidad",
+        "valor": 42,
+        "criterio": "Costo"
+      }
+    ],
+    "costo_total": 131,
+    "resumen": "Se encontro la combinacion de menor costo total: 131.00.",
+    "interpretacion": "La distribucion asigna cada tarea al trabajador que permite reducir el costo global del proyecto."
+  },
+  "ultimo_cronograma": {
+    "actividades": [
+      {
+        "id": "ed1060437b",
+        "nombre": "hola",
+        "fecha_inicio": "26/06/2026",
+        "duracion": 2,
+        "dependencia_id": "",
+        "fecha_inicio_original": "26/06/2026",
+        "fecha_inicio_calculada": "26/06/2026",
+        "fecha_fin": "27/06/2026",
+        "dependencia_nombre": "Sin dependencia",
+        "estado": "Pendiente",
+        "ajustada_por_dependencia": false
+      },
+      {
+        "id": "b695104cbf",
+        "nombre": "ir a comprar",
+        "fecha_inicio": "25/06/2026",
+        "duracion": 2,
+        "dependencia_id": "ed1060437b",
+        "fecha_inicio_original": "25/06/2026",
+        "fecha_inicio_calculada": "28/06/2026",
+        "fecha_fin": "29/06/2026",
+        "dependencia_nombre": "hola",
+        "estado": "Pendiente",
+        "ajustada_por_dependencia": true
+      }
+    ],
+    "fecha_inicio": "26/06/2026",
+    "fecha_fin": "29/06/2026",
+    "duracion_total": 4,
+    "resumen": "El proyecto inicia el 26/06/2026 y finaliza el 29/06/2026, con una duracion total de 4 dias.",
+    "interpretacion": "Se planificaron 2 actividades: 2 pendientes, 0 en progreso y 0 finalizadas. 1 actividades tienen precedencia registrada.",
+    "conclusion": "El cronograma respeta las precedencias y reprogramo ir a comprar para evitar traslapes. La empresa debe reservar 4 dias calendario para completar el proyecto."
+  }
 }

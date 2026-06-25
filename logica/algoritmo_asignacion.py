@@ -73,8 +73,8 @@ class AlgoritmoAsignacion:
                 total += valor
                 asignaciones.append(
                     {
-                        "trabajador": trabajador["nombre"],
-                        "tarea": tarea["nombre"],
+                        "trabajador": self._etiqueta(trabajador),
+                        "tarea": self._etiqueta(tarea),
                         "valor": valor,
                         "criterio": criterio,
                     }
@@ -109,8 +109,13 @@ class AlgoritmoAsignacion:
         for trabajador in trabajadores:
             for tarea in tareas:
                 if (trabajador["id"], tarea["id"]) not in valores:
-                    faltantes.append(f'{trabajador["nombre"]} - {tarea["nombre"]}')
+                    faltantes.append(f"{self._etiqueta(trabajador)} / {self._etiqueta(tarea)}")
         return faltantes
+
+    def _etiqueta(self, item: dict[str, Any]) -> str:
+        codigo = str(item.get("codigo", "")).strip()
+        nombre = str(item.get("nombre", "")).strip()
+        return f"{codigo} - {nombre}" if codigo else nombre
 
     def _penalizacion(self, matriz: list[list[float]], maximizar: bool) -> float:
         numeros = [valor for fila in matriz for valor in fila]

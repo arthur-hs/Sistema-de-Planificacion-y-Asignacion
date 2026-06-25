@@ -1,8 +1,206 @@
 {
-  "trabajadores": [],
-  "tareas": [],
-  "registros": [],
+  "trabajadores": [
+    {
+      "id": "f0fb6b4218",
+      "codigo": "T001",
+      "nombre": "Ana Martinez"
+    },
+    {
+      "id": "1085782d3c",
+      "codigo": "T002",
+      "nombre": "Isaias Cañas"
+    },
+    {
+      "id": "5b5bbdeb4f",
+      "codigo": "T003",
+      "nombre": "Norma Vasquez"
+    },
+    {
+      "id": "7f4373392b",
+      "codigo": "T004",
+      "nombre": "Sofia Ramirez"
+    }
+  ],
+  "tareas": [
+    {
+      "id": "0bf0b383d8",
+      "codigo": "A001",
+      "nombre": "Diseño Interfaz"
+    },
+    {
+      "id": "32c40bc1e1",
+      "codigo": "A002",
+      "nombre": "Programacion"
+    },
+    {
+      "id": "646c2c63cf",
+      "codigo": "A003",
+      "nombre": "Prueba"
+    },
+    {
+      "id": "6dda925ef8",
+      "codigo": "A004",
+      "nombre": "Bases de Datos"
+    }
+  ],
+  "registros": [
+    {
+      "id": "9d907d1193",
+      "trabajador_id": "f0fb6b4218",
+      "tarea_id": "0bf0b383d8",
+      "valor": 80,
+      "criterio": "Costo"
+    },
+    {
+      "id": "1753ba34e0",
+      "trabajador_id": "f0fb6b4218",
+      "tarea_id": "32c40bc1e1",
+      "valor": 120,
+      "criterio": "Costo"
+    },
+    {
+      "id": "8208b39ee9",
+      "trabajador_id": "f0fb6b4218",
+      "tarea_id": "646c2c63cf",
+      "valor": 90,
+      "criterio": "Costo"
+    },
+    {
+      "id": "852dfd79dd",
+      "trabajador_id": "f0fb6b4218",
+      "tarea_id": "6dda925ef8",
+      "valor": 110,
+      "criterio": "Costo"
+    },
+    {
+      "id": "5f7cf9c657",
+      "trabajador_id": "1085782d3c",
+      "tarea_id": "0bf0b383d8",
+      "valor": 95,
+      "criterio": "Costo"
+    },
+    {
+      "id": "491f6f5638",
+      "trabajador_id": "1085782d3c",
+      "tarea_id": "32c40bc1e1",
+      "valor": 75,
+      "criterio": "Costo"
+    },
+    {
+      "id": "cd1a1efe10",
+      "trabajador_id": "1085782d3c",
+      "tarea_id": "646c2c63cf",
+      "valor": 100,
+      "criterio": "Costo"
+    },
+    {
+      "id": "fe16068a09",
+      "trabajador_id": "1085782d3c",
+      "tarea_id": "6dda925ef8",
+      "valor": 85,
+      "criterio": "Costo"
+    },
+    {
+      "id": "5f40092f9f",
+      "trabajador_id": "5b5bbdeb4f",
+      "tarea_id": "0bf0b383d8",
+      "valor": 70,
+      "criterio": "Costo"
+    },
+    {
+      "id": "53c875aa7b",
+      "trabajador_id": "5b5bbdeb4f",
+      "tarea_id": "32c40bc1e1",
+      "valor": 105,
+      "criterio": "Costo"
+    },
+    {
+      "id": "75add37825",
+      "trabajador_id": "5b5bbdeb4f",
+      "tarea_id": "646c2c63cf",
+      "valor": 80,
+      "criterio": "Costo"
+    },
+    {
+      "id": "c6434e9df5",
+      "trabajador_id": "5b5bbdeb4f",
+      "tarea_id": "6dda925ef8",
+      "valor": 95,
+      "criterio": "Costo"
+    },
+    {
+      "id": "da495c899d",
+      "trabajador_id": "7f4373392b",
+      "tarea_id": "0bf0b383d8",
+      "valor": 100,
+      "criterio": "Costo"
+    },
+    {
+      "id": "b0fc08f376",
+      "trabajador_id": "7f4373392b",
+      "tarea_id": "32c40bc1e1",
+      "valor": 90,
+      "criterio": "Costo"
+    },
+    {
+      "id": "764259272d",
+      "trabajador_id": "7f4373392b",
+      "tarea_id": "646c2c63cf",
+      "valor": 65,
+      "criterio": "Costo"
+    },
+    {
+      "id": "16b93544bf",
+      "trabajador_id": "7f4373392b",
+      "tarea_id": "6dda925ef8",
+      "valor": 120,
+      "criterio": "Costo"
+    }
+  ],
   "actividades": [],
-  "ultimo_resultado": {},
-  "ultimo_cronograma": {}
+  "ultimo_resultado": {
+    "asignaciones": [
+      {
+        "trabajador": "T001 - Ana Martinez",
+        "tarea": "A001 - Diseño Interfaz",
+        "valor": 80.0,
+        "criterio": "Costo"
+      },
+      {
+        "trabajador": "T002 - Isaias Cañas",
+        "tarea": "A002 - Programacion",
+        "valor": 75.0,
+        "criterio": "Costo"
+      },
+      {
+        "trabajador": "T003 - Norma Vasquez",
+        "tarea": "A004 - Bases de Datos",
+        "valor": 95.0,
+        "criterio": "Costo"
+      },
+      {
+        "trabajador": "T004 - Sofia Ramirez",
+        "tarea": "A003 - Prueba",
+        "valor": 65.0,
+        "criterio": "Costo"
+      }
+    ],
+    "costo_total": 315.0,
+    "resumen": "Se encontro la combinacion de menor costo total: 315.00.",
+    "interpretacion": "La distribucion evita decisiones aisladas y optimiza el resultado completo del equipo."
+  },
+  "ultimo_cronograma": {
+    "actividades": [],
+    "fecha_inicio": "",
+    "fecha_fin": "",
+    "duracion_total": 0,
+    "resumen": "No hay actividades registradas."
+  },
+  "historial_asignacion": [
+    {
+      "fecha": "25/06/2026 11:15",
+      "criterio": "Costo",
+      "total": 315.0
+    }
+  ]
 }

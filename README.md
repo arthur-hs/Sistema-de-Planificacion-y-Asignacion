@@ -10,7 +10,12 @@ Aplicacion de escritorio desarrollada en Python para una asignatura de Metodos d
 - OpenPyXL
 - ReportLab
 - Matplotlib
+- Tkcalendar
 - JSON para persistencia local
+
+## Caso empresarial simulado
+
+El archivo `datos/datos.json` incluye un caso base de la empresa **Muebles del Pacifico S.A.**. El escenario consiste en planificar la produccion e instalacion de mobiliario para una nueva sala de exhibicion. El sistema ya trae trabajadores, tareas, costos y actividades con precedencias para demostrar la asignacion automatizada, el cronograma, el PDF y el Excel.
 
 ## Instalacion
 

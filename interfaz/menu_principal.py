@@ -164,10 +164,9 @@ class SistemaOptimizacionApp(ctk.CTk):
         self.dashboard.actualizar()
 
     def exportar_pdf(self) -> None:
-        self._actualizar_cronograma_exportacion()
+        cronograma = self._actualizar_cronograma_exportacion()
         timestamp = datetime.now().strftime("%Y%m%d_%H%M")
         imagen = REPORT_DIR / f"gantt_{timestamp}.png"
-        cronograma = self.store.data.get("ultimo_cronograma", {})
         imagen_generada = self.generador_gantt.crear_imagen(cronograma, imagen)
         ruta = REPORT_DIR / f"reporte_optimizacion_{timestamp}.pdf"
         GeneradorPDF().exportar(self.store.data, ruta, imagen_generada)
@@ -180,10 +179,11 @@ class SistemaOptimizacionApp(ctk.CTk):
         GeneradorExcel().exportar(self.store.data, ruta)
         messagebox.showinfo("Reporte generado", f"El archivo Excel fue creado correctamente:\n{ruta}")
 
-    def _actualizar_cronograma_exportacion(self) -> None:
+    def _actualizar_cronograma_exportacion(self) -> dict:
         cronograma = self.generador_gantt.calcular_cronograma(self.store.data.get("actividades", []))
-        self.store.data["ultimo_cronograma"] = cronograma
+        self.store.data["ultimo_cronograma"] = self.generador_gantt.preparar_para_guardar(cronograma)
         self.store.guardar()
+        return cronograma
 
 
 class DashboardFrame(ctk.CTkFrame):
@@ -212,7 +212,7 @@ class DashboardFrame(ctk.CTkFrame):
     def actualizar(self) -> None:
         datos = self.app.store.data
         cronograma = self.app.generador_gantt.calcular_cronograma(datos.get("actividades", []))
-        datos["ultimo_cronograma"] = cronograma
+        datos["ultimo_cronograma"] = self.app.generador_gantt.preparar_para_guardar(cronograma)
         metricas = {
             "Trabajadores": len(datos.get("trabajadores", [])),
             "Tareas": len(datos.get("tareas", [])),

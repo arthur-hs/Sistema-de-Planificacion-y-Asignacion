@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 from tkinter import messagebox, ttk
-
+from tkcalendar import DateEntry
 import customtkinter as ctk
 from PIL import Image
 
@@ -44,7 +44,7 @@ class ModuloGantt(ctk.CTkFrame):
         )
         self.nombre = ctk.CTkEntry(panel, placeholder_text="Nombre de la actividad")
         self.nombre.grid(row=1, column=0, padx=18, pady=6, sticky="ew", columnspan=2)
-        self.fecha_inicio = ctk.CTkEntry(panel, placeholder_text="Fecha de inicio: 2026-06-24")
+        self.fecha_inicio = DateEntry(panel, date_pattern="dd/mm/yyyy", width=18)
         self.fecha_inicio.grid(row=2, column=0, padx=18, pady=6, sticky="ew")
         self.duracion = ctk.CTkEntry(panel, placeholder_text="Duracion en dias")
         self.duracion.grid(row=2, column=1, padx=18, pady=6, sticky="ew")
@@ -76,11 +76,11 @@ class ModuloGantt(ctk.CTkFrame):
         ctk.CTkLabel(panel, text="Actividades registradas", font=ctk.CTkFont(size=18, weight="bold")).grid(
             row=0, column=0, padx=18, pady=(16, 8), sticky="w"
         )
-        columnas = ("actividad", "inicio", "fin", "duracion", "estado")
+        columnas = ("actividad", "inicio", "fin", "duracion", "precedencia", "estado")
         self.tabla = ttk.Treeview(panel, columns=columnas, show="headings", height=9)
         for columna in columnas:
             self.tabla.heading(columna, text=columna.capitalize())
-            self.tabla.column(columna, width=105, anchor="center")
+            self.tabla.column(columna, width=98, anchor="center")
         self.tabla.grid(row=1, column=0, padx=18, pady=(0, 10), sticky="nsew")
         self.tabla.bind("<<TreeviewSelect>>", self.seleccionar)
         acciones = ctk.CTkFrame(panel, fg_color="transparent")
@@ -106,7 +106,7 @@ class ModuloGantt(ctk.CTkFrame):
         self.dependencia.configure(values=opciones)
 
         cronograma = self.generador.calcular_cronograma(actividades)
-        self.app.store.data["ultimo_cronograma"] = cronograma
+        self.app.store.data["ultimo_cronograma"] = self.generador.preparar_para_guardar(cronograma)
         self.app.store.guardar()
         self.resumen.configure(text=cronograma.get("resumen", "No hay actividades registradas."))
         self.duracion_total.configure(text=f'Duracion total: {cronograma.get("duracion_total", 0)} dias')
@@ -122,6 +122,7 @@ class ModuloGantt(ctk.CTkFrame):
                     actividad.get("fecha_inicio_calculada", actividad.get("fecha_inicio", "")),
                     actividad.get("fecha_fin", ""),
                     actividad.get("duracion", ""),
+                    actividad.get("dependencia_nombre", "Sin dependencia"),
                     actividad.get("estado", ""),
                 ),
             )
@@ -129,14 +130,13 @@ class ModuloGantt(ctk.CTkFrame):
 
     def guardar_actividad(self) -> None:
         nombre = self.nombre.get().strip()
-        fecha = self.fecha_inicio.get().strip()
         try:
-            datetime.strptime(fecha, "%Y-%m-%d")
+            fecha = self.fecha_inicio.get_date().strftime("%d/%m/%Y")
             duracion = int(self.duracion.get())
             if duracion <= 0:
                 raise ValueError
-        except ValueError:
-            messagebox.showwarning("Datos invalidos", "Use fecha AAAA-MM-DD y duracion mayor que cero.")
+        except (TypeError, ValueError):
+            messagebox.showwarning("Datos invalidos", "Seleccione una fecha del calendario y use duracion mayor que cero.")
             return
         if not nombre:
             messagebox.showwarning("Dato requerido", "Escriba el nombre de la actividad.")
@@ -175,8 +175,7 @@ class ModuloGantt(ctk.CTkFrame):
             return
         self.nombre.delete(0, "end")
         self.nombre.insert(0, actividad["nombre"])
-        self.fecha_inicio.delete(0, "end")
-        self.fecha_inicio.insert(0, actividad["fecha_inicio"])
+        self.fecha_inicio.set_date(self._leer_fecha(actividad["fecha_inicio"]))
         self.duracion.delete(0, "end")
         self.duracion.insert(0, str(actividad["duracion"]))
         self.dependencia.set(self._nombre_por_id(actividad.get("dependencia_id", "")) or "Sin dependencia")
@@ -206,7 +205,7 @@ class ModuloGantt(ctk.CTkFrame):
 
     def _limpiar_formulario(self) -> None:
         self.nombre.delete(0, "end")
-        self.fecha_inicio.delete(0, "end")
+        self.fecha_inicio.set_date(datetime.today())
         self.duracion.delete(0, "end")
         self.dependencia.set("Sin dependencia")
 
@@ -217,3 +216,11 @@ class ModuloGantt(ctk.CTkFrame):
 
     def _nombre_por_id(self, actividad_id: str) -> str:
         return next((item["nombre"] for item in self.app.store.data["actividades"] if item["id"] == actividad_id), "")
+
+    def _leer_fecha(self, valor: str) -> datetime:
+        for formato in ("%d/%m/%Y", "%Y-%m-%d"):
+            try:
+                return datetime.strptime(valor, formato)
+            except (TypeError, ValueError):
+                continue
+        return datetime.today()
